@@ -14,7 +14,7 @@ license: mit
 
 Determine [setting], [parts], and [subject] of from a 2D photograph.
 
-[📸 Live Preview](https://apps.apple.com/us/app/reflight-neo/id6738710429)
+[📸 Live Preview](https://apps.apple.com/us/app/reflight-neo/id6738710429) | [🤗 Space](https://huggingface.co/spaces/mjurczyk/reflight-photo-subject)
 
 ## Spec
 
