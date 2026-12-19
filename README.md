@@ -1,8 +1,8 @@
 ---
 title: Reflight Photo Subject
-emoji: 🎯
-colorFrom: yellow
-colorTo: red
+emoji: 📸
+colorFrom: gray
+colorTo: purple
 sdk: gradio
 python_version: "3.12"
 app_file: app.py
@@ -13,6 +13,8 @@ license: apache-2.0
 # Reflight Photo Subject
 
 Determine [setting], [parts], and [subject] of from a 2D photograph.
+
+[📸 Live Preview](https://apps.apple.com/us/app/reflight-neo/id6738710429)
 
 ## Spec
 
@@ -46,7 +48,46 @@ result = analyzer.analyze(img, steps={"setting"})
 ## Typings
 
 ```ts
-// FIXME Add proper TypeScript-based typings definition here for output
+type SettingLabel =
+  | "portrait" | "group" | "pet" | "wildlife" | "landscape" | "cityscape" | "street"
+  | "food" | "product" | "macro" | "sports" | "event" | "artwork" | "document";
+
+interface Setting {
+  label: SettingLabel;
+  confidence: number;
+  environment: "indoor" | "outdoor";
+  environment_confidence: number;
+  scores: Record<SettingLabel, number>;
+}
+
+interface Part {
+  label: string;
+  score: number;
+  bbox: [x0: number, y0: number, x1: number, y1: number];
+  bbox_norm: [x0: number, y0: number, x1: number, y1: number];
+}
+
+interface Subject {
+  label: string;
+  bbox: [x0: number, y0: number, x1: number, y1: number];
+  bbox_norm: [x0: number, y0: number, x1: number, y1: number];
+  focus_point: [x: number, y: number];
+  focus_point_norm: [x: number, y: number];
+  confidence: number;
+  reason: string;
+  members: Part[];
+}
+
+interface Result {
+  size: [width: number, height: number];
+  setting: Setting | null;
+  parts: Part[];
+  subject: Subject | null;
+  timings_ms: Partial<Record<
+    "load" | "setting" | "detect" | "faces" | "saliency" | "depth" | "subject" | "total",
+    number
+  >>;
+}
 ```
 
 ## Installation
@@ -81,5 +122,86 @@ Measured on Apple M1 Pro (CPU), default settings, 1024 px resolution:
 ## Subject Classes
 
 ```txt
-// FIXME Add 1 by 1 list of currently handled subjects
+person
+bicycle
+car
+motorcycle
+airplane
+bus
+train
+truck
+boat
+traffic light
+fire hydrant
+stop sign
+parking meter
+bench
+bird
+cat
+dog
+horse
+sheep
+cow
+elephant
+bear
+zebra
+giraffe
+backpack
+umbrella
+handbag
+tie
+suitcase
+frisbee
+skis
+snowboard
+sports ball
+kite
+baseball bat
+baseball glove
+skateboard
+surfboard
+tennis racket
+bottle
+wine glass
+cup
+fork
+knife
+spoon
+bowl
+banana
+apple
+sandwich
+orange
+broccoli
+carrot
+hot dog
+pizza
+donut
+cake
+chair
+couch
+potted plant
+bed
+dining table
+toilet
+tv
+laptop
+mouse
+remote
+keyboard
+cell phone
+microwave
+oven
+toaster
+sink
+refrigerator
+book
+clock
+vase
+scissors
+teddy bear
+hair drier
+toothbrush
+salient region
+group
 ```

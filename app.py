@@ -44,7 +44,11 @@ def run(image_path: str | None):
 
 
 with gr.Blocks(title="Reflight photo subject") as demo:
-    gr.Markdown("## Reflight photo subject\n" "Photo -> Setting , Subject , Focus")
+    gr.Markdown(
+        "## Reflight photo subject\n"
+        "Photo -> Setting , Subject , Focus\n\n"
+        "[📸 Live Preview](https://apps.apple.com/us/app/reflight-neo/id6738710429)"
+    )
     with gr.Row():
         inp = gr.Image(
             type="filepath",
