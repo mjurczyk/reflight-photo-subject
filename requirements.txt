@@ -1,0 +1,6 @@
+# Hugging Face Space runtime (app.py); Gradio itself comes from `sdk` in README.md.
+numpy>=1.24
+pillow>=10.0
+opencv-python-headless>=4.8
+onnxruntime>=1.17
+huggingface_hub>=0.23

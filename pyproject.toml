@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "reflight-subject"
+version = "1.0.0"
+description = "Photo -> Setting , Subject , Focus"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+dependencies = [
+    "numpy>=1.24",
+    "pillow>=10.0",
+    "opencv-python-headless>=4.8",
+    "onnxruntime>=1.17",
+    "huggingface_hub>=0.23",
+]
+
+[project.optional-dependencies]
+# Only needed to regenerate the bundled setting-label text embeddings.
+labels = ["tokenizers>=0.15,<1"]
+# Only needed for the Hugging Face Space demo (app.py).
+demo = ["gradio>=4.0"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+reflight-subject = "reflight_subject.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/reflight_subject"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["models: needs model weights (downloads on first run)"]
